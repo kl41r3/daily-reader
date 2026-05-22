@@ -1,0 +1,15 @@
+# Secrets — never commit
+ds-api.txt
+.env
+*.key
+
+# Generated / runtime
+.venv/
+__pycache__/
+*.pyc
+data/state.db
+data/issues/
+site/
+
+# OS
+.DS_Store

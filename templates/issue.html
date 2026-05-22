@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ issue.title }} — {{ issue.author }}{% endblock %}
+{% block content %}
+<article class="reading">
+  <div class="meta">
+    <time datetime="{{ issue.slug }}">{{ issue.date.strftime('%A, %B %d, %Y') }}</time>
+    <span class="genre">{{ issue.genre }}</span>
+  </div>
+  <h2 class="work-title">{{ issue.title }}</h2>
+  <p class="byline">{{ issue.author }}</p>
+
+  {% if issue.context_note %}
+  <p class="context">{{ issue.context_note }}</p>
+  {% endif %}
+
+  <div class="passage">
+    {% for para in issue.passage.split('\n\n') %}
+    <p>{{ para | trim }}</p>
+    {% endfor %}
+  </div>
+
+  {% if issue.annotations %}
+  <section class="annotations" aria-label="Close-reading notes">
+    <h3>Close reading</h3>
+    <dl>
+      {% for a in issue.annotations %}
+      <dt>{{ a.quote }}</dt>
+      <dd>{{ a.note }}</dd>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  {% if issue.links %}
+  <section class="links" aria-label="Further reading">
+    <h3>Further reading</h3>
+    <ul>
+      {% for l in issue.links %}
+      <li><a href="{{ l.url }}" rel="noopener" target="_blank">{{ l.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if issue.source_url %}
+  <p class="source"><a href="{{ issue.source_url }}" rel="noopener" target="_blank">Source</a></p>
+  {% endif %}
+</article>
+{% endblock %}

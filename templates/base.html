@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_title }}{% endblock %}</title>
+  <meta name="description" content="{{ site_tagline }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site_title }}" href="{{ base_url }}/feed.xml">
+  <link rel="stylesheet" href="{{ rel }}static/style.css">
+  <script>
+    // Set theme before paint to avoid a flash. Default: saved choice, else OS preference.
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to reading</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <header class="brand">
+        <a href="{{ rel }}index.html"><h1>{{ site_title }}</h1></a>
+        <p class="tagline">{{ site_tagline }}</p>
+      </header>
+      <nav class="issues" aria-label="Recent issues">
+        {% for it in recent %}
+        <a class="issue-link{% if it.slug == current_slug %} active{% endif %}"
+           href="{{ rel }}archive/{{ it.slug }}.html">
+          <span class="d">{{ it.date.strftime('%b %d, %Y') }}</span>
+          <span class="t">{{ it.title }}</span>
+          <span class="a">{{ it.author }}</span>
+        </a>
+        {% endfor %}
+      </nav>
+      <footer class="side-foot">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode">◐ theme</button>
+        <a href="{{ rel }}feed.xml">RSS</a>
+      </footer>
+    </aside>
+    <main id="main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme');
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  </script>
+</body>
+</html>

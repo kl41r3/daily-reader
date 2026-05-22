@@ -1,0 +1,11 @@
+# --- daily-reading.timer ---
+[Unit]
+Description=Run Daily Reading once each morning
+
+[Timer]
+# 06:30 server time daily; Persistent catches up if the machine was off.
+OnCalendar=*-*-* 06:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

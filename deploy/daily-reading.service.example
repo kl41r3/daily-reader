@@ -1,0 +1,18 @@
+# systemd service + timer to run the pipeline once a day on the server.
+# Install to /etc/systemd/system/ (or ~/.config/systemd/user/ for a user unit),
+# then: systemctl --user daemon-reload && systemctl --user enable --now daily-reading.timer
+#
+# --- daily-reading.service ---
+[Unit]
+Description=Daily Reading pipeline (fetch + curate + build static site)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yw731/daily-reader
+# Key lives outside the repo, root-readable only.
+Environment=DEEPSEEK_API_KEY_FILE=/home/yw731/ds-api.txt
+Environment=DAILY_READER_BASE_URL=http://CHANGE-ME
+ExecStart=/home/yw731/.local/bin/uv run python -m daily_reader.pipeline run
+TimeoutStartSec=900

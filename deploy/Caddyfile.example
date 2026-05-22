@@ -1,0 +1,20 @@
+# Caddy serves the generated static site only — no live backend, nothing to crash.
+# Replace the address with your domain (auto-HTTPS) or use :80 for IP-only access.
+#
+# Domain form (Caddy gets a TLS cert automatically):
+#   your-domain.example {
+#       root * /home/yw731/daily-reader/site
+#       file_server
+#       encode zstd gzip
+#   }
+#
+# IP / no-domain form (HTTP on port 80):
+:80 {
+    root * /home/yw731/daily-reader/site
+    file_server
+    encode zstd gzip
+
+    # Atom feed served with the right content type.
+    @feed path /feed.xml
+    header @feed Content-Type "application/atom+xml; charset=utf-8"
+}
